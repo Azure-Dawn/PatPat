@@ -1,0 +1,10 @@
+{
+  "patpat": {
+    "settings": {
+      "enabled": {
+        "name": "Enable PatPat",
+        "description": "Enable or disable PatPat features."
+      }
+    }
+  }
+}
