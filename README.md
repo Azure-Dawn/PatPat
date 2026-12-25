@@ -4,7 +4,7 @@ A LabyMod 4 port of [LopyMine/PatPat](https://github.com/LopyMine/PatPat).
 
 ## Minecraft compatibility
 
-The LabyMod addon build targets Minecraft 1.21.11 and the 26.1+ versions currently listed in `gradle.properties` (26.1, 26.1.1, 26.1.2 and 26.3). GitHub Actions builds the declared version matrix.
+For now, this repository targets **Minecraft 1.21.11 only**. The GitHub Actions build is configured to produce the 1.21.11 addon artifact.
 
 The original PatPat Fabric project currently marks Fabric 26.1 as its active version. Fabric packet/server integration and the original client animation/rendering still need to be ported into this repository; a successful LabyMod addon build alone does not mean those Fabric features are implemented.
 
