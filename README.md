@@ -1,24 +1,32 @@
 # PatPat for LabyMod 4
 
-This repository contains a LabyMod 4 addon shell and a pinned copy of the original [LopyMine/PatPat](https://github.com/LopyMine/PatPat) Fabric project as the `patpat-fabric` submodule.
+This repository contains the LabyMod 4 addon, the original [LopyMine/PatPat](https://github.com/LopyMine/PatPat) Fabric companion (pinned as a submodule), and a Paper bridge for multiplayer packet relay.
 
-## Minecraft compatibility
+## Target
 
-The current target is **Minecraft 1.21.11 only**.
+Minecraft **1.21.11**.
 
-## Original PatPat functionality
+## Components and artifacts
 
-The original PatPat Fabric implementation is built from the upstream source in `patpat-fabric`. This preserves the original hand renderer, animation/resource-pack system and multiplayer packet implementation instead of approximating the animation with the LabyMod humanoid model.
+- **PatPat-LabyMod4** — LabyMod addon package and settings.
+- **PatPat-Fabric-1.21.11** — upstream Fabric client companion. It contains the original PatPat hand renderer, frame animation/resource-pack handling, sound playback, keybind interaction and client packet handling.
+- **PatPat-Paper-Bridge** — optional Paper 1.21.11 server plugin that relays the original PatPat V2 packets between nearby compatible clients.
 
-The build workflow produces two separate artifacts:
+The Paper bridge accepts the original C2S channel `patpat:pat_entity_c2s_packet_v2` and relays the original S2C channel `patpat:pat_entity_s2c_packet_v2`. It validates the target entity, visibility, interaction distance and a short cooldown.
 
-- `PatPat-LabyMod4`: the LabyMod addon shell.
-- `PatPat-Fabric-1.21.11`: the original Fabric mod for Minecraft 1.21.11.
+### Installation
 
-**Install the Fabric companion jar in the Minecraft `mods` folder** to use the original PatPat renderer and interaction. Fabric API is required. The companion is a separate Fabric mod; it is not loaded from inside the LabyMod addon jar.
+1. Install the LabyMod addon in LabyMod.
+2. Install the Fabric companion jar and Fabric API in the Minecraft `mods` folder. This companion is currently required for the original PatPat hand renderer and its client-side interaction.
+3. Install `PatPat-Paper-Bridge` on a Paper 1.21.11 server if the server does not run the original PatPat Fabric server implementation.
+4. Do **not** run the Paper bridge and the original PatPat Fabric server mod together; both handle the same C2S packet and would relay duplicate animations.
 
-## Source and license
+Players need the compatible Fabric companion to render the original PatPat animation. The Paper plugin does not install client code and does not make vanilla clients render custom PatPat visuals.
 
-The Fabric implementation is pinned to the upstream LopyMine/PatPat repository. Its original license is LGPL-3.0-only; see the upstream `LICENSE` and this repository's `LICENSE`.
+## Build
 
-No separate hand-animation API is needed; the renderer and packet handling come from the upstream PatPat Fabric implementation. Fabric API remains a required dependency.
+GitHub Actions builds the addon, Fabric companion and Paper bridge as separate artifacts. The Paper bridge is built from `server-plugin/` with Java 21.
+
+## Source and licensing
+
+The Fabric companion is pinned to the upstream LopyMine/PatPat source. Its upstream license is LGPL-3.0-only; see the upstream `LICENSE` and this repository's `LICENSE`.

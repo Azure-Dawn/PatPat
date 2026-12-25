@@ -1,0 +1,6 @@
+name: PatPatBridge
+version: ${version}
+main: net.azuredawn.patpatbridge.PatPatBridgePlugin
+api-version: '1.21.11'
+author: gvvv
+description: Relays the original PatPat client packets to nearby PatPat clients.

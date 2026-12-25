@@ -58,3 +58,13 @@ jobs:
           name: PatPat-Fabric-1.21.11
           path: patpat-fabric/build/libs/*.jar
           if-no-files-found: error
+
+      - name: Build Paper server bridge
+        run: gradle -p server-plugin build --stacktrace
+
+      - name: Upload Paper server bridge
+        uses: actions/upload-artifact@v4
+        with:
+          name: PatPat-Paper-Bridge
+          path: server-plugin/build/libs/*.jar
+          if-no-files-found: error
