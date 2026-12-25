@@ -107,22 +107,26 @@ public final class PatPatListener {
 
     float progress = Math.min(1.0F,
         (float) (this.ticks - animation.startedAt()) / (float) PAT_DURATION_TICKS);
-    float wave = (float) Math.sin(progress * Math.PI);
+    // Three smooth downward pats are played over the interaction window.
+    // Clamping the sine wave to zero keeps the arm relaxed between strokes.
+    float patPulse = Math.max(0.0F, (float) Math.sin(progress * Math.PI * 3.0F));
+    float recovery = patPulse * patPulse;
     HumanoidModel model = event.model();
 
     if (animation.patter()) {
       if (this.addon.configuration().animatePattingArm().get()) {
-        float armSwing = -1.15F - wave * 0.95F;
-        model.getRightArm().getAnimationTransformation().setRotation(armSwing, 0.0F, -0.12F);
+        float armPitch = -0.85F - recovery * 1.05F;
+        float armRoll = -0.10F - patPulse * 0.18F;
+        model.getRightArm().getAnimationTransformation().setRotation(armPitch, 0.0F, armRoll);
       }
       return;
     }
 
     if (this.addon.configuration().animateTarget().get()) {
       // A small downward head movement creates the characteristic pat reaction.
-      model.getHead().getAnimationTransformation().setTranslation(0.0F, wave * 2.2F, 0.0F);
-      model.getHead().getAnimationTransformation().setRotation(wave * 0.10F, 0.0F, 0.0F);
-      model.getBody().getAnimationTransformation().setTranslation(0.0F, wave * 0.35F, 0.0F);
+      model.getHead().getAnimationTransformation().setTranslation(0.0F, recovery * 2.2F, 0.0F);
+      model.getHead().getAnimationTransformation().setRotation(recovery * 0.10F, 0.0F, 0.0F);
+      model.getBody().getAnimationTransformation().setTranslation(0.0F, recovery * 0.35F, 0.0F);
     }
   }
 
