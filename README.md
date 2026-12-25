@@ -2,16 +2,14 @@
 
 A LabyMod 4 port of [LopyMine/PatPat](https://github.com/LopyMine/PatPat).
 
-## Goal
-
-Bring the original PatPat experience to LabyMod 4: interact with living entities to pet them, with custom animation/resource-pack support where the LabyMod API and Minecraft version allow it.
-
 ## Minecraft compatibility
 
-The Gradle build is configured with the Minecraft version matrix from the official LabyMod addon template. This is the set of versions currently declared in `gradle.properties`; it is not a guarantee that every feature behaves identically on every version.
+The LabyMod addon build targets Minecraft 1.21.11 and the 26.1+ versions currently listed in `gradle.properties` (26.1, 26.1.1, 26.1.2 and 26.3). GitHub Actions builds the declared version matrix.
+
+The original PatPat Fabric project currently marks Fabric 26.1 as its active version. Fabric packet/server integration and the original client animation/rendering still need to be ported into this repository; a successful LabyMod addon build alone does not mean those Fabric features are implemented.
 
 ## Current status
 
-This repository contains the LabyMod 4 addon project scaffold and CI build. The actual entity-interaction and rendering/animation port is not implemented yet. The original Fabric implementation cannot be copied directly into a LabyMod addon because it depends on Fabric/Minecraft internals.
+This repository contains the LabyMod 4 addon scaffold, configuration and a basic local animation implementation. The original sound and texture assets are included. The complete original multiplayer packet flow, original hand renderer and full animation/resource-pack system are not yet integrated.
 
 Original project license: LGPL-3.0. This port retains attribution to the original project; see [LICENSE](LICENSE).
