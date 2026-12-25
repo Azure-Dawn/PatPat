@@ -1,0 +1,3 @@
+[submodule "patpat-fabric"]
+	path = patpat-fabric
+	url = https://github.com/LopyMine/PatPat.git
