@@ -123,10 +123,13 @@ public final class PatPatListener {
     }
 
     if (this.addon.configuration().animateTarget().get()) {
-      // A small downward head movement creates the characteristic pat reaction.
-      model.getHead().getAnimationTransformation().setTranslation(0.0F, recovery * 2.2F, 0.0F);
-      model.getHead().getAnimationTransformation().setRotation(recovery * 0.10F, 0.0F, 0.0F);
-      model.getBody().getAnimationTransformation().setTranslation(0.0F, recovery * 0.35F, 0.0F);
+      // The target reacts to every pat with a short nod and a subtle body recoil.
+      float headNod = patPulse * 0.16F;
+      float bodyRecoil = patPulse * 0.025F;
+      model.getHead().getAnimationTransformation().setTranslation(0.0F, recovery * 1.8F, 0.0F);
+      model.getHead().getAnimationTransformation().setRotation(headNod, 0.0F, patPulse * 0.035F);
+      model.getBody().getAnimationTransformation().setTranslation(0.0F, recovery * 0.3F, 0.0F);
+      model.getBody().getAnimationTransformation().setRotation(bodyRecoil, 0.0F, 0.0F);
     }
   }
 
