@@ -68,7 +68,7 @@ public final class PatPatListener {
     }
 
     if (this.addon.configuration().requireEmptyHand().get()
-        && !player.getMainHandItemStack().isEmpty()) {
+        && player.getMainHandItemStack().getSize() > 0) {
       return;
     }
 
