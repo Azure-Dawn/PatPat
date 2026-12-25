@@ -20,3 +20,5 @@ The build workflow produces two separate artifacts:
 ## Source and license
 
 The Fabric implementation is pinned to the upstream LopyMine/PatPat repository. Its original license is LGPL-3.0-only; see the upstream `LICENSE` and this repository's `LICENSE`.
+
+No separate hand-animation API is needed; the renderer and packet handling come from the upstream PatPat Fabric implementation. Fabric API remains a required dependency.
