@@ -12,7 +12,14 @@ labyMod {
     defaultPackageName = "net.azuredawn.patpat"
 
     minecraft {
-        registerVersion(versions.toTypedArray())
+        // LabyGradle requires the version registration configuration block.
+        registerVersion(versions.toTypedArray()) {
+            runs {
+                getByName("client") {
+                    // Keep the template's default client run configuration.
+                }
+            }
+        }
     }
 
     addonInfo {
